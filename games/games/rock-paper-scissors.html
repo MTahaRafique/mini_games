@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+```
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Rock Paper Scissors | GameVerse</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800&display=swap"
+    rel="stylesheet">
+
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/rps.css">
+```
+
+</head>
+
+<body>
+
+```
+<!-- Background -->
+<div class="background-effects">
+    <div class="glow glow-one"></div>
+    <div class="glow glow-two"></div>
+    <div class="grid-overlay"></div>
+</div>
+
+
+<!-- NAVBAR -->
+<header class="navbar">
+
+    <div class="nav-container">
+
+        <a href="../index.html" class="logo">
+            <span class="logo-icon">🎮</span>
+
+            <span class="logo-text">
+                Game<span>Verse</span>
+            </span>
+        </a>
+
+
+        <nav class="nav-links">
+
+            <a href="../index.html">
+                Home
+            </a>
+
+            <a href="../index.html#games" class="active">
+                Games
+            </a>
+
+            <a href="../index.html#about">
+                About
+            </a>
+
+        </nav>
+
+
+        <!-- Theme Toggle -->
+        <div class="nav-actions">
+
+            <button
+                class="theme-toggle"
+                id="themeToggle"
+                aria-label="Toggle dark and light mode"
+                title="Toggle Theme">
+
+                <span class="theme-icon">🌙</span>
+
+            </button>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- MAIN GAME -->
+<main class="rps-page">
+
+
+    <!-- HEADER -->
+    <section class="rps-header">
+
+        <a
+            href="../index.html#games"
+            class="back-button">
+
+            <span>←</span>
+            <span>Back to Games</span>
+
+        </a>
+
+
+        <div class="game-title-wrapper">
+
+            <span class="section-label">
+                GAME 01 • ARCADE
+            </span>
+
+            <h1>
+                Rock
+                <span>Paper Scissors</span>
+            </h1>
+
+            <p>
+                Choose your move and battle the computer.
+                First to dominate the round wins!
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- SCORE -->
+    <section class="scoreboard">
+
+        <div class="score-box player-score">
+
+            <span class="score-label">
+                YOU
+            </span>
+
+            <strong
+                id="playerScore"
+                class="score-value">
+                0
+            </strong>
+
+            <span class="score-status">
+                PLAYER
+            </span>
+
+        </div>
+
+
+        <div class="vs-container">
+
+            <span class="vs-text">
+                VS
+            </span>
+
+        </div>
+
+
+        <div class="score-box computer-score">
+
+            <span class="score-label">
+                COMPUTER
+            </span>
+
+            <strong
+                id="computerScore"
+                class="score-value">
+                0
+            </strong>
+
+            <span class="score-status">
+                AI
+            </span>
+
+        </div>
+
+    </section>
+
+
+    <!-- BEST SCORE -->
+    <div class="best-score">
+
+        <span>
+            🏆 BEST SCORE
+        </span>
+
+        <strong id="bestScore">
+            0
+        </strong>
+
+    </div>
+
+
+    <!-- BATTLE -->
+    <section class="battle-area">
+
+
+        <!-- PLAYER -->
+        <div class="player-area">
+
+            <span class="battle-label">
+                YOUR MOVE
+            </span>
+
+
+            <div
+                class="choice-display"
+                id="playerChoice">
+
+                <span class="choice-question">
+                    ?
+                </span>
+
+            </div>
+
+
+            <span
+                class="choice-name"
+                id="playerChoiceName">
+
+                Choose your move
+
+            </span>
+
+        </div>
+
+
+        <!-- CENTER -->
+        <div class="battle-center">
+
+            <div
+                class="battle-status"
+                id="battleStatus">
+
+                MAKE YOUR MOVE
+
+            </div>
+
+
+            <div
+                class="battle-vs"
+                id="battleVs">
+
+                VS
+
+            </div>
+
+
+            <div
+                class="thinking-indicator"
+                id="thinkingIndicator">
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </div>
+
+        </div>
+
+
+        <!-- COMPUTER -->
+        <div class="player-area">
+
+            <span class="battle-label">
+                COMPUTER
+            </span>
+
+
+            <div
+                class="choice-display computer-choice"
+                id="computerChoice">
+
+                <span class="choice-question">
+                    ?
+                </span>
+
+            </div>
+
+
+            <span
+                class="choice-name"
+                id="computerChoiceName">
+
+                Waiting...
+
+            </span>
+
+        </div>
+
+    </section>
+
+
+    <!-- RESULT -->
+    <section
+        class="result-section"
+        id="resultSection">
+
+        <div class="result-icon" id="resultIcon">
+            ⚔️
+        </div>
+
+
+        <div class="result-content">
+
+            <span
+                class="result-label"
+                id="resultLabel">
+
+                READY?
+
+            </span>
+
+
+            <h2 id="resultTitle">
+                Choose your move!
+            </h2>
+
+
+            <p id="resultMessage">
+                Rock, Paper or Scissors?
+                The choice is yours.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- CHOICES -->
+    <section class="choices-section">
+
+        <div class="choices-heading">
+
+            <span class="section-label">
+                CHOOSE YOUR MOVE
+            </span>
+
+            <p>
+                Tap a choice to battle the computer
+            </p>
+
+        </div>
+
+
+        <div class="choices-grid">
+
+
+            <!-- ROCK -->
+            <button
+                class="choice-card"
+                data-choice="rock"
+                type="button">
+
+                <div class="choice-icon">
+                    ✊
+                </div>
+
+                <div class="choice-card-info">
+
+                    <strong>
+                        Rock
+                    </strong>
+
+                    <span>
+                        Strong & solid
+                    </span>
+
+                </div>
+
+                <span class="choice-number">
+                    01
+                </span>
+
+            </button>
+
+
+            <!-- PAPER -->
+            <button
+                class="choice-card"
+                data-choice="paper"
+                type="button">
+
+                <div class="choice-icon">
+                    📄
+                </div>
+
+                <div class="choice-card-info">
+
+                    <strong>
+                        Paper
+                    </strong>
+
+                    <span>
+                        Cover & conquer
+                    </span>
+
+                </div>
+
+                <span class="choice-number">
+                    02
+                </span>
+
+            </button>
+
+
+            <!-- SCISSORS -->
+            <button
+                class="choice-card"
+                data-choice="scissors"
+                type="button">
+
+                <div class="choice-icon">
+                    ✂️
+                </div>
+
+                <div class="choice-card-info">
+
+                    <strong>
+                        Scissors
+                    </strong>
+
+                    <span>
+                        Sharp & precise
+                    </span>
+
+                </div>
+
+                <span class="choice-number">
+                    03
+                </span>
+
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- RESTART -->
+    <section class="game-controls">
+
+        <button
+            class="restart-button"
+            id="restartGame"
+            type="button">
+
+            <span>↻</span>
+            <span>Restart Game</span>
+
+        </button>
+
+    </section>
+
+
+    <!-- SIMPLE INFO -->
+    <section class="game-info-panel">
+
+        <div class="info-item">
+
+            <span class="info-icon">
+                🎯
+            </span>
+
+            <div>
+
+                <strong>
+                    How to Play
+                </strong>
+
+                <p>
+                    Pick Rock, Paper or Scissors.
+                    The computer will make its move.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="info-item">
+
+            <span class="info-icon">
+                🏆
+            </span>
+
+            <div>
+
+                <strong>
+                    Best Score
+                </strong>
+
+                <p>
+                    Your best score is saved
+                    automatically.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="info-item">
+
+            <span class="info-icon">
+                ⚡
+            </span>
+
+            <div>
+
+                <strong>
+                    Quick Battle
+                </strong>
+
+                <p>
+                    Fast gameplay with smooth
+                    battle animations.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <div class="footer-logo">
+            🎮 GameVerse
+        </div>
+
+        <p>
+            Play. Challenge. Enjoy.
+        </p>
+
+        <span class="copyright">
+            Developed by Muhammad Taha
+        </span>
+
+    </div>
+
+</footer>
+
+
+<!-- MAIN JS -->
+<script src="../js/main.js"></script>
+
+<!-- RPS JS -->
+<script src="../js/rock-paper-scissors.js"></script>
+```
+
+</body>
+
+</html>

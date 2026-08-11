@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <title>Snake | GameVerse</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/snake.css">
+</head>
+
+<body>
+
+    <div class="background-effects">
+        <div class="glow glow-one"></div>
+        <div class="glow glow-two"></div>
+        <div class="grid-overlay"></div>
+    </div>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="nav-container">
+
+            <a href="../index.html" class="logo">
+                <span class="logo-icon">🎮</span>
+                <span class="logo-text">
+                    Game<span>Verse</span>
+                </span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="../index.html#games" class="active">Games</a>
+                <a href="../index.html#about">About</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button
+                    class="theme-toggle"
+                    id="themeToggle"
+                    aria-label="Toggle dark and light mode"
+                    title="Toggle Theme"
+                >
+                    <span class="theme-icon">🌙</span>
+                </button>
+            </div>
+
+        </div>
+    </header>
+
+
+    <!-- MAIN -->
+    <main class="snake-page">
+
+        <!-- HEADER -->
+        <section class="snake-header">
+
+            <a href="../index.html#games" class="back-button">
+                <span>←</span>
+                <span>Back to Games</span>
+            </a>
+
+            <div class="snake-title">
+
+                <span class="section-label">
+                    GAME 02 • ARCADE
+                </span>
+
+                <h1>
+                    Snake
+                    <span>Rush</span>
+                </h1>
+
+                <p>
+                    Eat, grow and survive as long as you can.
+                    How high can you take your score?
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- STATS -->
+        <section class="snake-stats">
+
+            <div class="snake-stat-card">
+
+                <div class="snake-stat-icon">🎯</div>
+
+                <div class="snake-stat-content">
+                    <span>SCORE</span>
+                    <strong id="snakeScore">0</strong>
+                </div>
+
+            </div>
+
+
+            <div class="snake-stat-card">
+
+                <div class="snake-stat-icon">🏆</div>
+
+                <div class="snake-stat-content">
+                    <span>BEST</span>
+                    <strong id="snakeBest">0</strong>
+                </div>
+
+            </div>
+
+
+            <div class="snake-stat-card">
+
+                <div class="snake-stat-icon">⚡</div>
+
+                <div class="snake-stat-content">
+                    <span>SPEED</span>
+                    <strong id="snakeSpeed">1x</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- GAME AREA -->
+        <section class="snake-game-wrapper">
+
+            <!-- GAME BOARD -->
+            <div class="snake-board-container">
+
+                <div class="board-topbar">
+
+                    <div class="board-status">
+
+                        <span
+                            class="status-dot"
+                            id="gameStatusDot"
+                        ></span>
+
+                        <span id="gameStatus">
+                            READY
+                        </span>
+
+                    </div>
+
+                    <!-- Desktop hint -->
+                    <div class="board-controls-hint">
+                        <span>↑ ↓ ← →</span>
+                        <span>MOVE</span>
+                    </div>
+
+                </div>
+
+
+                <!-- CANVAS -->
+                <div class="canvas-wrapper">
+
+                    <canvas
+                        id="snakeCanvas"
+                        width="500"
+                        height="500"
+                    ></canvas>
+
+
+                    <!-- START OVERLAY -->
+                    <div
+                        class="snake-overlay"
+                        id="snakeOverlay"
+                    >
+
+                        <div class="overlay-icon">
+                            🐍
+                        </div>
+
+                        <span class="overlay-label">
+                            READY TO PLAY
+                        </span>
+
+                        <h2>
+                            Snake Rush
+                        </h2>
+
+                        <p>
+                            Eat the food and don't hit the walls.
+                        </p>
+
+                        <button
+                            class="snake-start-btn"
+                            id="startGame"
+                        >
+                            <span>▶</span>
+                            <span>Start Game</span>
+                        </button>
+
+                    </div>
+
+
+                    <!-- GAME OVER -->
+                    <div
+                        class="snake-overlay game-over-overlay"
+                        id="gameOverOverlay"
+                    >
+
+                        <div class="overlay-icon">
+                            💥
+                        </div>
+
+                        <span class="overlay-label">
+                            GAME OVER
+                        </span>
+
+                        <h2>
+                            Snake Down!
+                        </h2>
+
+                        <p id="gameOverMessage">
+                            Your snake hit an obstacle.
+                        </p>
+
+                        <div class="final-score">
+
+                            <span>
+                                FINAL SCORE
+                            </span>
+
+                            <strong id="finalScore">
+                                0
+                            </strong>
+
+                        </div>
+
+                        <button
+                            class="snake-start-btn"
+                            id="playAgain"
+                        >
+                            <span>↻</span>
+                            <span>Play Again</span>
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DESKTOP INFO -->
+                <div class="board-bottombar">
+
+                    <span>🍎 Eat food</span>
+                    <span>•</span>
+                    <span>🐍 Grow longer</span>
+                    <span>•</span>
+                    <span>💥 Avoid walls</span>
+
+                </div>
+
+
+                <!-- MOBILE CONTROLS -->
+                <div class="mobile-game-controls">
+
+                    <div class="mobile-controls-header">
+
+                        <div>
+                            <span class="mobile-control-icon">
+                                📱
+                            </span>
+
+                            <strong>
+                                Touch Controls
+                            </strong>
+                        </div>
+
+                        <button
+                            id="touchToggle"
+                            class="touch-toggle"
+                            type="button"
+                            aria-label="Toggle touch controls"
+                            aria-expanded="true"
+                        >
+                            <span>⌄</span>
+                        </button>
+
+                    </div>
+
+
+                    <div
+                        class="mobile-controls-content"
+                        id="touchControlsContent"
+                    >
+
+                        <!-- UP -->
+                        <button
+                            class="direction-btn"
+                            data-direction="up"
+                            aria-label="Move Up"
+                            type="button"
+                        >
+                            ↑
+                        </button>
+
+
+                        <!-- LEFT / DOWN / RIGHT -->
+                        <div class="direction-middle">
+
+                            <button
+                                class="direction-btn"
+                                data-direction="left"
+                                aria-label="Move Left"
+                                type="button"
+                            >
+                                ←
+                            </button>
+
+                            <button
+                                class="direction-btn"
+                                data-direction="down"
+                                aria-label="Move Down"
+                                type="button"
+                            >
+                                ↓
+                            </button>
+
+                            <button
+                                class="direction-btn"
+                                data-direction="right"
+                                aria-label="Move Right"
+                                type="button"
+                            >
+                                →
+                            </button>
+
+                        </div>
+
+                        <p class="mobile-control-hint">
+                            Tap the arrows to move your snake
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- SIDE PANEL -->
+            <aside class="snake-side-panel">
+
+
+                <!-- GAME CONTROLS -->
+                <div class="snake-panel-card">
+
+                    <div class="panel-heading">
+
+                        <span class="section-label">
+                            CONTROLS
+                        </span>
+
+                        <span>🎮</span>
+
+                    </div>
+
+
+                    <div class="control-buttons">
+
+                        <button
+                            class="snake-control-btn primary-control"
+                            id="pauseGame"
+                            disabled
+                            type="button"
+                        >
+                            <span>⏸</span>
+                            <span>Pause</span>
+                        </button>
+
+
+                        <button
+                            class="snake-control-btn"
+                            id="restartSnake"
+                            type="button"
+                        >
+                            <span>↻</span>
+                            <span>Restart</span>
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- KEYBOARD -->
+                <div class="snake-panel-card desktop-keyboard-panel">
+
+                    <div class="panel-heading">
+
+                        <span class="section-label">
+                            KEYBOARD
+                        </span>
+
+                        <span>⌨️</span>
+
+                    </div>
+
+
+                    <div class="keyboard-layout">
+
+                        <div class="keyboard-row">
+
+                            <span class="key key-up">
+                                ↑
+                            </span>
+
+                        </div>
+
+
+                        <div class="keyboard-row">
+
+                            <span class="key">
+                                ←
+                            </span>
+
+                            <span class="key">
+                                ↓
+                            </span>
+
+                            <span class="key">
+                                →
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <p class="keyboard-note">
+                        Use arrow keys to control your snake.
+                    </p>
+
+                </div>
+
+
+                <!-- DESKTOP TOUCH CONTROLS -->
+                <div class="snake-panel-card desktop-touch-panel">
+
+                    <div class="panel-heading">
+
+                        <span class="section-label">
+                            TOUCH CONTROLS
+                        </span>
+
+                        <span>📱</span>
+
+                    </div>
+
+
+                    <div class="touch-controls">
+
+                        <button
+                            class="direction-btn"
+                            data-direction="up"
+                            aria-label="Move Up"
+                            type="button"
+                        >
+                            ↑
+                        </button>
+
+
+                        <div class="direction-middle">
+
+                            <button
+                                class="direction-btn"
+                                data-direction="left"
+                                aria-label="Move Left"
+                                type="button"
+                            >
+                                ←
+                            </button>
+
+                            <button
+                                class="direction-btn"
+                                data-direction="down"
+                                aria-label="Move Down"
+                                type="button"
+                            >
+                                ↓
+                            </button>
+
+                            <button
+                                class="direction-btn"
+                                data-direction="right"
+                                aria-label="Move Right"
+                                type="button"
+                            >
+                                →
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- TIP -->
+                <div class="snake-panel-card snake-tip-card">
+
+                    <div class="tip-icon">
+                        💡
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            Pro Tip
+                        </strong>
+
+                        <p>
+                            Plan your next move before
+                            collecting the food. The snake
+                            gets faster as your score grows.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </aside>
+
+        </section>
+
+
+        <!-- HOW TO PLAY -->
+        <section class="snake-how-to">
+
+            <div class="how-heading">
+
+                <span class="section-label">
+                    HOW TO PLAY
+                </span>
+
+                <h2>
+                    Master the <span>Snake</span>
+                </h2>
+
+            </div>
+
+
+            <div class="how-grid">
+
+                <div class="how-card">
+
+                    <div class="how-number">
+                        01
+                    </div>
+
+                    <div class="how-icon">
+                        ▶️
+                    </div>
+
+                    <h3>
+                        Start
+                    </h3>
+
+                    <p>
+                        Press Start Game and
+                        control your snake.
+                    </p>
+
+                </div>
+
+
+                <div class="how-card">
+
+                    <div class="how-number">
+                        02
+                    </div>
+
+                    <div class="how-icon">
+                        🍎
+                    </div>
+
+                    <h3>
+                        Eat
+                    </h3>
+
+                    <p>
+                        Collect food to grow
+                        your snake and score.
+                    </p>
+
+                </div>
+
+
+                <div class="how-card">
+
+                    <div class="how-number">
+                        03
+                    </div>
+
+                    <div class="how-icon">
+                        ⚡
+                    </div>
+
+                    <h3>
+                        Survive
+                    </h3>
+
+                    <p>
+                        Avoid walls and your
+                        own growing body.
+                    </p>
+
+                </div>
+
+
+                <div class="how-card">
+
+                    <div class="how-number">
+                        04
+                    </div>
+
+                    <div class="how-icon">
+                        🏆
+                    </div>
+
+                    <h3>
+                        Beat Your Score
+                    </h3>
+
+                    <p>
+                        Keep playing and set
+                        a new personal record.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="footer-container">
+
+            <div class="footer-logo">
+                🎮 GameVerse
+            </div>
+
+            <p>
+                Play. Challenge. Enjoy.
+            </p>
+
+            <span class="copyright">
+                Developed by Muhammad Taha
+            </span>
+
+        </div>
+
+    </footer>
+
+
+    <script src="../js/main.js"></script>
+    <script src="../js/snake.js"></script>
+
+
+    <!-- MOBILE TOUCH TOGGLE -->
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const toggle = document.getElementById("touchToggle");
+            const content = document.getElementById("touchControlsContent");
+
+            if (toggle && content) {
+
+                toggle.addEventListener("click", function () {
+
+                    const isOpen =
+                        content.classList.toggle("show");
+
+                    toggle.setAttribute(
+                        "aria-expanded",
+                        isOpen
+                    );
+
+                    toggle.querySelector("span").textContent =
+                        isOpen ? "⌃" : "⌄";
+
+                });
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>

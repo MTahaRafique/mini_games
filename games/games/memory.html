@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Memory | GameVerse</title>
+
+
+    <!-- Google Fonts -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+
+
+    <link
+        rel="stylesheet"
+        href="../css/style.css"
+    >
+
+
+
+    <link
+        rel="stylesheet"
+        href="../css/memory.css"
+    >
+
+</head>
+
+
+<body>
+
+
+
+    <div class="background-effects">
+
+        <div class="glow glow-one"></div>
+
+        <div class="glow glow-two"></div>
+
+        <div class="grid-overlay"></div>
+
+    </div>
+
+
+
+   
+
+    <header class="navbar">
+
+        <div class="nav-container">
+
+
+            <!-- Logo -->
+
+            <a
+                href="../index.html"
+                class="logo"
+            >
+
+                <span class="logo-icon">
+                    🎮
+                </span>
+
+                <span class="logo-text">
+                    Game<span>Verse</span>
+                </span>
+
+            </a>
+
+
+            <!-- Navigation -->
+
+            <nav class="nav-links">
+
+                <a href="../index.html">
+                    Home
+                </a>
+
+                <a
+                    href="../index.html#games"
+                    class="active"
+                >
+                    Games
+                </a>
+
+                <a href="../index.html#about">
+                    About
+                </a>
+
+            </nav>
+
+
+          
+
+            <div class="nav-actions">
+
+                <button
+                    class="theme-toggle"
+                    id="themeToggle"
+                    aria-label="Toggle theme"
+                    title="Toggle Theme"
+                >
+
+                    <span class="theme-icon">
+                        🌙
+                    </span>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+
+
+    <main class="memory-page">
+
+
+       
+
+        <section class="memory-header">
+
+
+            <a
+                href="../index.html#games"
+                class="back-button"
+            >
+
+                <span>
+                    ←
+                </span>
+
+                <span>
+                    Back to Games
+                </span>
+
+            </a>
+
+
+            <div class="memory-title">
+
+                <span class="section-label">
+                    GAME 03 • PUZZLE
+                </span>
+
+                <h1>
+                    Memory
+                    <span>Match</span>
+                </h1>
+
+                <p>
+                    Flip the cards, remember the icons,
+                    and find every matching pair.
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <section class="memory-stats">
+
+
+
+            <div class="memory-stat-card">
+
+                <div class="memory-stat-icon">
+                    🧠
+                </div>
+
+                <div class="memory-stat-content">
+
+                    <span>
+                        MOVES
+                    </span>
+
+                    <strong id="memoryMoves">
+                        0
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+           
+
+            <div class="memory-stat-card">
+
+                <div class="memory-stat-icon">
+                    🧩
+                </div>
+
+                <div class="memory-stat-content">
+
+                    <span>
+                        MATCHES
+                    </span>
+
+                    <strong id="memoryMatches">
+                        0 / 8
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+        
+            <div class="memory-stat-card">
+
+                <div class="memory-stat-icon">
+                    ⏱️
+                </div>
+
+                <div class="memory-stat-content">
+
+                    <span>
+                        TIME
+                    </span>
+
+                    <strong id="memoryTimer">
+                        00:00
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+         
+
+            <div class="memory-stat-card">
+
+                <div class="memory-stat-icon">
+                    🏆
+                </div>
+
+                <div class="memory-stat-content">
+
+                    <span>
+                        BEST
+                    </span>
+
+                    <strong id="memoryBest">
+                        --:--
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+        <section class="memory-game-wrapper">
+
+
+         
+            <div class="memory-board-container">
+
+
+                <!-- Board Header -->
+
+                <div class="memory-board-header">
+
+                    <div class="memory-status">
+
+                        <span
+                            class="memory-status-dot"
+                            id="memoryStatusDot"
+                        ></span>
+
+                        <span id="memoryStatus">
+                            READY
+                        </span>
+
+                    </div>
+
+
+                    <div class="memory-progress">
+
+                        <span id="memoryProgressText">
+                            0%
+                        </span>
+
+                        <div class="progress-track">
+
+                            <div
+                                class="progress-fill"
+                                id="memoryProgress"
+                            ></div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+              
+
+                <div
+                    class="memory-grid"
+                    id="memoryGrid"
+                >
+
+                    <!-- Cards generated by JavaScript -->
+
+                </div>
+
+
+
+             
+                <div
+                    class="memory-overlay"
+                    id="memoryStartOverlay"
+                >
+
+                    <div class="memory-overlay-icon">
+                        🧠
+                    </div>
+
+                    <span class="overlay-label">
+                        TEST YOUR MEMORY
+                    </span>
+
+                    <h2>
+                        Ready to Match?
+                    </h2>
+
+                    <p>
+                        Find all matching pairs
+                        using the fewest moves.
+                    </p>
+
+                    <button
+                        class="memory-start-btn"
+                        id="startMemory"
+                    >
+
+                        <span>
+                            ▶
+                        </span>
+
+                        <span>
+                            Start Game
+                        </span>
+
+                    </button>
+
+                </div>
+
+
+
+                <div
+                    class="memory-overlay memory-win-overlay"
+                    id="memoryWinOverlay"
+                >
+
+                    <div class="memory-overlay-icon">
+                        🏆
+                    </div>
+
+                    <span class="overlay-label">
+                        COMPLETE
+                    </span>
+
+                    <h2>
+                        Perfect Match!
+                    </h2>
+
+                    <p id="memoryWinMessage">
+                        You found every pair.
+                    </p>
+
+
+                    <div class="memory-final-stats">
+
+
+                        <div>
+
+                            <span>
+                                TIME
+                            </span>
+
+                            <strong id="finalMemoryTime">
+                                00:00
+                            </strong>
+
+                        </div>
+
+
+                        <div>
+
+                            <span>
+                                MOVES
+                            </span>
+
+                            <strong id="finalMemoryMoves">
+                                0
+                            </strong>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <button
+                        class="memory-start-btn"
+                        id="playMemoryAgain"
+                    >
+
+                        <span>
+                            ↻
+                        </span>
+
+                        <span>
+                            Play Again
+                        </span>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <aside class="memory-side-panel">
+
+
+
+                <div class="memory-panel-card">
+
+                    <div class="memory-panel-heading">
+
+                        <span class="section-label">
+                            DIFFICULTY
+                        </span>
+
+                        <span>
+                            🎯
+                        </span>
+
+                    </div>
+
+
+                    <div class="difficulty-options">
+
+
+                        <button
+                            class="difficulty-btn active"
+                            data-difficulty="easy"
+                        >
+
+                            <span>
+                                Easy
+                            </span>
+
+                            <small>
+                                8 Pairs
+                            </small>
+
+                        </button>
+
+
+                        <button
+                            class="difficulty-btn"
+                            data-difficulty="medium"
+                        >
+
+                            <span>
+                                Medium
+                            </span>
+
+                            <small>
+                                12 Pairs
+                            </small>
+
+                        </button>
+
+
+                        <button
+                            class="difficulty-btn"
+                            data-difficulty="hard"
+                        >
+
+                            <span>
+                                Hard
+                            </span>
+
+                            <small>
+                                18 Pairs
+                            </small>
+
+                        </button>
+
+
+                    </div>
+
+                </div>
+
+
+
+
+                <div class="memory-panel-card">
+
+                    <div class="memory-panel-heading">
+
+                        <span class="section-label">
+                            CONTROLS
+                        </span>
+
+                        <span>
+                            🎮
+                        </span>
+
+                    </div>
+
+
+                    <div class="memory-control-buttons">
+
+                        <button
+                            class="memory-control-btn primary"
+                            id="pauseMemory"
+                            disabled
+                        >
+
+                            <span>
+                                ⏸
+                            </span>
+
+                            <span>
+                                Pause
+                            </span>
+
+                        </button>
+
+
+                        <button
+                            class="memory-control-btn"
+                            id="restartMemory"
+                        >
+
+                            <span>
+                                ↻
+                            </span>
+
+                            <span>
+                                Restart
+                            </span>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+
+
+                <div class="memory-panel-card">
+
+                    <div class="memory-panel-heading">
+
+                        <span class="section-label">
+                            RULES
+                        </span>
+
+                        <span>
+                            📖
+                        </span>
+
+                    </div>
+
+
+                    <ul class="memory-rules">
+
+                        <li>
+                            <span>01</span>
+                            Flip two cards at a time.
+                        </li>
+
+                        <li>
+                            <span>02</span>
+                            Find identical icons.
+                        </li>
+
+                        <li>
+                            <span>03</span>
+                            Matching cards stay open.
+                        </li>
+
+                        <li>
+                            <span>04</span>
+                            Finish with fewer moves.
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+
+
+                <div class="memory-panel-card memory-tip-card">
+
+                    <div class="memory-tip-icon">
+                        💡
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            Memory Tip
+                        </strong>
+
+                        <p>
+                            Don't rush. Remember where
+                            each icon appears before
+                            flipping another card.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </aside>
+
+        </section>
+
+
+
+
+        <section class="memory-how-to">
+
+            <div class="memory-how-heading">
+
+                <span class="section-label">
+                    HOW TO PLAY
+                </span>
+
+                <h2>
+                    Train Your
+                    <span>Memory</span>
+                </h2>
+
+            </div>
+
+
+            <div class="memory-how-grid">
+
+
+                <div class="memory-how-card">
+
+                    <div class="how-number">
+                        01
+                    </div>
+
+                    <div class="how-icon">
+                        🃏
+                    </div>
+
+                    <h3>
+                        Flip
+                    </h3>
+
+                    <p>
+                        Click a card to reveal
+                        what's hiding underneath.
+                    </p>
+
+                </div>
+
+
+                <div class="memory-how-card">
+
+                    <div class="how-number">
+                        02
+                    </div>
+
+                    <div class="how-icon">
+                        👀
+                    </div>
+
+                    <h3>
+                        Remember
+                    </h3>
+
+                    <p>
+                        Keep track of every icon
+                        you discover.
+                    </p>
+
+                </div>
+
+
+                <div class="memory-how-card">
+
+                    <div class="how-number">
+                        03
+                    </div>
+
+                    <div class="how-icon">
+                        🧩
+                    </div>
+
+                    <h3>
+                        Match
+                    </h3>
+
+                    <p>
+                        Find two identical cards
+                        to create a pair.
+                    </p>
+
+                </div>
+
+
+                <div class="memory-how-card">
+
+                    <div class="how-number">
+                        04
+                    </div>
+
+                    <div class="how-icon">
+                        🏆
+                    </div>
+
+                    <h3>
+                        Master
+                    </h3>
+
+                    <p>
+                        Complete the board with
+                        the lowest moves and time.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+
+    <footer class="footer">
+
+        <div class="footer-container">
+
+            <div class="footer-logo">
+                🎮 GameVerse
+            </div>
+
+            <p>
+                Play. Challenge. Enjoy.
+            </p>
+
+            <span class="copyright">
+            Developed by Muhammad Taha
+            </span>
+
+        </div>
+
+    </footer>
+
+
+
+  
+    <script src="../js/main.js"></script>
+
+    <script src="../js/memory.js"></script>
+
+
+</body>
+
+</html>

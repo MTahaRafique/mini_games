@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GameVerse | Mini Game Arcade</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="background-effects">
+        <div class="glow glow-one"></div>
+        <div class="glow glow-two"></div>
+        <div class="grid-overlay"></div>
+    </div>
+
+
+    <header class="navbar">
+
+        <div class="nav-container">
+
+            <!-- Logo -->
+            <a href="index.html" class="logo">
+                <span class="logo-icon">🎮</span>
+                <span class="logo-text">Game<span>Verse</span></span>
+            </a>
+
+
+            <nav class="nav-links">
+                <a href="#home" class="active">Home</a>
+                <a href="#games">Games</a>
+                <a href="#about">About</a>
+            </nav>
+
+
+            <div class="nav-actions">
+
+                <button
+                    class="theme-toggle"
+                    id="themeToggle"
+                    aria-label="Toggle dark and light mode"
+                    title="Toggle Theme"
+                >
+                    <span class="theme-icon">🌙</span>
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <main>
+
+     
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <div class="hero-badge">
+                    <span class="status-dot"></span>
+                    <span>READY TO PLAY</span>
+                </div>
+
+                <h1>
+                    Choose Your
+                    <span>Game</span>
+                </h1>
+
+                <p class="hero-description">
+                    Welcome to GameVerse — a collection of fun,
+                    interactive and addictive mini games.
+                    Pick a game below and start playing.
+                </p>
+
+
+                <div class="hero-buttons">
+
+                    <a href="#games" class="primary-btn">
+                        <span>Explore Games</span>
+                        <span class="btn-arrow">↓</span>
+                    </a>
+
+                    <a href="#about" class="secondary-btn">
+                        Learn More
+                    </a>
+
+                </div>
+
+
+                <div class="hero-stats">
+
+                    <div class="hero-stat">
+                        <strong>05</strong>
+                        <span>Games</span>
+                    </div>
+
+                    <div class="stat-divider"></div>
+
+                    <div class="hero-stat">
+                        <strong>∞</strong>
+                        <span>Fun</span>
+                    </div>
+
+                    <div class="stat-divider"></div>
+
+                    <div class="hero-stat">
+                        <strong>100%</strong>
+                        <span>Free</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="hero-visual">
+
+                <div class="game-orbit orbit-one"></div>
+                <div class="game-orbit orbit-two"></div>
+
+                <div class="floating-game-icon icon-one">✊</div>
+                <div class="floating-game-icon icon-two">🐍</div>
+                <div class="floating-game-icon icon-three">❌</div>
+                <div class="floating-game-icon icon-four">🎯</div>
+
+                <div class="controller-card">
+
+                    <div class="controller-glow"></div>
+
+                    <div class="controller">
+                        🎮
+                    </div>
+
+                    <div class="controller-text">
+                        <span>GAMEVERSE</span>
+                        <strong>PLAY • WIN • REPEAT</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+      
+        <section class="games-section" id="games">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-label">GAME LIBRARY</span>
+
+                    <h2>
+                        Select Your
+                        <span>Game</span>
+                    </h2>
+                </div>
+
+                <p>
+                    Choose your favorite game and
+                    challenge yourself.
+                </p>
+
+            </div>
+
+
+        
+            <div class="games-grid">
+
+
+                <article class="game-card">
+
+                    <div class="card-number">01</div>
+
+                    <div class="game-icon rps-icon">
+                        ✊
+                    </div>
+
+                    <div class="game-info">
+
+                        <span class="game-category">
+                            STRATEGY
+                        </span>
+
+                        <h3>
+                            Rock Paper Scissors
+                        </h3>
+
+                        <p>
+                            Outsmart your opponent and
+                            become the ultimate champion.
+                        </p>
+
+                    </div>
+
+                    <a
+                        href="games/rock-paper-scissors.html"
+                        class="play-btn"
+                    >
+                        <span>Play Now</span>
+                        <span>→</span>
+                    </a>
+
+                </article>
+
+
+                <article class="game-card">
+
+                    <div class="card-number">02</div>
+
+                    <div class="game-icon snake-icon">
+                        🐍
+                    </div>
+
+                    <div class="game-info">
+
+                        <span class="game-category">
+                            ARCADE
+                        </span>
+
+                        <h3>
+                            Snake
+                        </h3>
+
+                        <p>
+                            Grow your snake, beat your
+                            high score and survive.
+                        </p>
+
+                    </div>
+
+                    <a
+                        href="games/snake.html"
+                        class="play-btn"
+                    >
+                        <span>Play Now</span>
+                        <span>→</span>
+                    </a>
+
+                </article>
+
+
+                <article class="game-card">
+
+                    <div class="card-number">03</div>
+
+                    <div class="game-icon memory-icon">
+                        🧠
+                    </div>
+
+                    <div class="game-info">
+
+                        <span class="game-category">
+                            PUZZLE
+                        </span>
+
+                        <h3>
+                            Memory Match
+                        </h3>
+
+                        <p>
+                            Test your memory and match
+                            all the hidden pairs.
+                        </p>
+
+                    </div>
+
+                    <a
+                        href="games/memory.html"
+                        class="play-btn"
+                    >
+                        <span>Play Now</span>
+                        <span>→</span>
+                    </a>
+
+                </article>
+
+
+                <article class="game-card">
+
+                    <div class="card-number">04</div>
+
+                    <div class="game-icon number-icon">
+                        🎯
+                    </div>
+
+                    <div class="game-info">
+
+                        <span class="game-category">
+                            CHALLENGE
+                        </span>
+
+                        <h3>
+                            Number Guess
+                        </h3>
+
+                        <p>
+                            Can you guess the hidden
+                            number with fewer attempts?
+                        </p>
+
+                    </div>
+
+                    <a
+                        href="games/number-guess.html"
+                        class="play-btn"
+                    >
+                        <span>Play Now</span>
+                        <span>→</span>
+                    </a>
+
+                </article>
+
+
+                <article class="game-card">
+
+                    <div class="card-number">05</div>
+
+                    <div class="game-icon tic-icon">
+                        ❌⭕
+                    </div>
+
+                    <div class="game-info">
+
+                        <span class="game-category">
+                            CLASSIC
+                        </span>
+
+                        <h3>
+                            Tic Tac Toe
+                        </h3>
+
+                        <p>
+                            Make your move, create a strategy
+                            and defeat your opponent.
+                        </p>
+
+                    </div>
+
+                    <a
+                        href="games/tic-tac-toe.html"
+                        class="play-btn"
+                    >
+                        <span>Play Now</span>
+                        <span>→</span>
+                    </a>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             About Section
+        ========================== -->
+        <section class="about-section" id="about">
+
+            <div class="about-content">
+
+                <span class="section-label">
+                    ABOUT GAMEVERSE
+                </span>
+
+                <h2>
+                    Simple Games.
+                    <span>Endless Fun.</span>
+                </h2>
+
+                <p>
+                    GameVerse is a lightweight browser-based
+                    mini game arcade built with modern web
+                    technologies. No downloads, no accounts —
+                    just choose a game and play.
+                </p>
+
+                <div class="technology-list">
+
+                    <span>HTML5</span>
+                    <span>CSS3</span>
+                    <span>JavaScript</span>
+                    <span>Local Storage</span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+  
+    <footer class="footer">
+
+        <div class="footer-container">
+
+            <div class="footer-logo">
+                🎮 GameVerse
+            </div>
+
+            <p>
+                Play. Challenge. Enjoy.
+            </p>
+
+            <span class="copyright">
+            Developed by Muhammad Taha
+            </span>
+
+        </div>
+
+    </footer>
+
+
+    <script src="js/main.js"></script>
+
+</body>
+</html>
